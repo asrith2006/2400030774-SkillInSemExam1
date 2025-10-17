@@ -1,0 +1,67 @@
+import React, { useState } from "react";
+
+function LoginForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [emailError, setEmailError] = useState("");
+
+  // Simple email validation regex
+  const validateEmail = (email) => {
+    const re = /\S+@\S+\.\S+/;
+    return re.test(email);
+  };
+
+  const handleEmailChange = (e) => {
+    const val = e.target.value;
+    setEmail(val);
+    if (!validateEmail(val)) {
+      setEmailError("Please enter a valid email");
+    } else {
+      setEmailError("");
+    }
+  };
+
+  const handlePasswordChange = (e) => {
+    setPassword(e.target.value);
+  };
+
+  const isFormValid = () => {
+    return validateEmail(email) && password.length > 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (isFormValid()) {
+      alert("Form submitted!");
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label>Email:</label><br />
+        <input
+          type="email"
+          value={email}
+          onChange={handleEmailChange}
+        />
+        {emailError && <div style={{ color: "red" }}>{emailError}</div>}
+      </div>
+
+      <div>
+        <label>Password:</label><br />
+        <input
+          type="password"
+          value={password}
+          onChange={handlePasswordChange}
+        />
+      </div>
+
+      <button type="submit" disabled={!isFormValid()}>
+        Submit
+      </button>
+    </form>
+  );
+}
+
+export default LoginForm;
